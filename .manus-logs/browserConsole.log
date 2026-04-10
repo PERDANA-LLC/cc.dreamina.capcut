@@ -1,0 +1,2 @@
+[2026-04-10T20:38:34.804Z] {"timestamp":1775853512797,"level":"DEBUG","args":["[Manus] Debug collector initialized (no rrweb, UI events only)"],"stack":null}
+[2026-04-10T20:38:34.804Z] {"timestamp":1775853512804,"level":"DEBUG","args":["[vite] connected."],"stack":null}

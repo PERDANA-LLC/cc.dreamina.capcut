@@ -1,0 +1,1775 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>Claude AI + Dreamina for YouTube Automation | Zero to Hero Guide</title>
+    <meta
+      name="description"
+      content="A zero-to-hero guide on using Claude AI with Dreamina by CapCut to build YouTube automation workflows, including business use cases, examples, case studies, best practices, hacks, mistakes, and FAQ."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&family=DM+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Design philosophy: cinematic storyboard modernism with midnight blue foundations,
+         golden-orange emphasis, film-frame labels, asymmetric editorial panels, and
+         premium macOS-inspired glass surfaces. Every choice should reinforce a zero-to-hero
+         production-masterclass feel rather than a generic centered landing page. */
+
+      :root {
+        --bg: #07111f;
+        --bg-soft: #0d1b2f;
+        --panel: rgba(12, 25, 45, 0.82);
+        --panel-strong: rgba(10, 21, 38, 0.94);
+        --line: rgba(156, 190, 255, 0.16);
+        --line-strong: rgba(255, 183, 77, 0.32);
+        --text: #ecf3ff;
+        --muted: #9eb0cb;
+        --gold: #ffb74d;
+        --gold-soft: #ffd28c;
+        --blue: #63a4ff;
+        --blue-soft: #98c1ff;
+        --success: #93f4c2;
+        --shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+        --radius: 24px;
+        --radius-sm: 16px;
+        --max: 1280px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Manrope", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top right, rgba(99, 164, 255, 0.18), transparent 26%),
+          radial-gradient(circle at 12% 12%, rgba(255, 183, 77, 0.12), transparent 24%),
+          linear-gradient(180deg, #06101d 0%, #07111f 35%, #091426 100%);
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+        background-size: 44px 44px;
+        mask-image: linear-gradient(180deg, rgba(0,0,0,0.35), transparent 100%);
+        opacity: 0.35;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .shell {
+        width: min(var(--max), calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        backdrop-filter: blur(18px);
+        background: rgba(6, 14, 25, 0.72);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .topbar-inner {
+        width: min(var(--max), calc(100% - 32px));
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        min-height: 74px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .brand-mark {
+        width: 42px;
+        height: 42px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        background:
+          linear-gradient(145deg, rgba(255, 183, 77, 0.22), rgba(99, 164, 255, 0.18)),
+          rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.12);
+      }
+
+      .brand-mark span {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.45rem;
+        font-weight: 700;
+        color: var(--gold-soft);
+      }
+
+      .eyebrow {
+        margin: 0;
+        color: var(--gold-soft);
+        font-size: 0.72rem;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+      }
+
+      .brand-title {
+        margin: 2px 0 0;
+        font-size: 0.96rem;
+        font-weight: 700;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .nav-links a,
+      .nav-links button {
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font: inherit;
+        padding: 10px 14px;
+        border-radius: 999px;
+        transition: 180ms ease;
+      }
+
+      .nav-links a:hover,
+      .nav-links button:hover,
+      .nav-links a.active {
+        color: var(--text);
+        background: rgba(255,255,255,0.06);
+      }
+
+      .mobile-toggle {
+        display: none;
+      }
+
+      .hero {
+        padding: 42px 0 28px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.95fr) minmax(320px, 0.95fr);
+        gap: 28px;
+        align-items: stretch;
+      }
+
+      .hero-copy,
+      .hero-visual,
+      .glass-panel,
+      .section-panel,
+      .table-wrap,
+      .faq-item,
+      .metric-card,
+      .prompt-card,
+      .pill-card,
+      .case-column,
+      .note-card {
+        background: var(--panel);
+        border: 1px solid rgba(255,255,255,0.08);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(16px);
+      }
+
+      .hero-copy {
+        border-radius: 34px;
+        padding: 34px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-copy::before,
+      .section-panel::before,
+      .glass-panel::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(180deg, rgba(255,255,255,0.08), transparent 24%);
+      }
+
+      .hero-copy::after {
+        content: "";
+        position: absolute;
+        right: -120px;
+        bottom: -120px;
+        width: 280px;
+        height: 280px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255,183,77,0.24), transparent 68%);
+        filter: blur(20px);
+      }
+
+      .film-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        margin-bottom: 18px;
+        border-radius: 999px;
+        color: var(--gold-soft);
+        letter-spacing: 0.16em;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        background: rgba(255,183,77,0.08);
+        border: 1px solid rgba(255,183,77,0.2);
+      }
+
+      .film-label::before,
+      .film-label::after {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 2px;
+        background: linear-gradient(180deg, var(--gold), #ff8a3c);
+        box-shadow: 14px 0 0 rgba(255,183,77,0.35), -14px 0 0 rgba(255,183,77,0.35);
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        margin: 0;
+        line-height: 1.02;
+      }
+
+      h1 {
+        font-size: clamp(3rem, 6.1vw, 6rem);
+        font-weight: 800;
+        letter-spacing: -0.06em;
+        max-width: 11ch;
+      }
+
+      .headline-accent {
+        color: var(--gold-soft);
+        font-family: "Cormorant Garamond", serif;
+        font-weight: 600;
+      }
+
+      .hero-subtitle {
+        margin: 22px 0 0;
+        max-width: 62ch;
+        font-size: 1.05rem;
+        line-height: 1.82;
+        color: var(--muted);
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 28px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 18px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        font-weight: 700;
+        transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn-primary {
+        color: #081120;
+        background: linear-gradient(135deg, #ffd79a, #ffb74d 58%, #ff9848);
+        box-shadow: 0 18px 40px rgba(255, 170, 60, 0.28);
+      }
+
+      .btn-secondary {
+        color: var(--text);
+        border-color: rgba(255,255,255,0.12);
+        background: rgba(255,255,255,0.04);
+      }
+
+      .hero-metrics {
+        margin-top: 30px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .metric-card {
+        border-radius: 20px;
+        padding: 18px 16px;
+        min-height: 136px;
+      }
+
+      .metric-label {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+      }
+
+      .metric-value {
+        margin: 12px 0 8px;
+        font-size: clamp(1.6rem, 2.3vw, 2.3rem);
+        font-weight: 800;
+        letter-spacing: -0.05em;
+      }
+
+      .metric-text {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.7;
+        font-size: 0.93rem;
+      }
+
+      .hero-visual {
+        border-radius: 36px;
+        position: relative;
+        overflow: hidden;
+        min-height: 660px;
+        background:
+          linear-gradient(180deg, rgba(7,17,31,0.15), rgba(7,17,31,0.82)),
+          url("https://d2xsxph8kpxj0f.cloudfront.net/114977837/HUZi6xfBiwqr3QDeiR6nJa/claude-dreamina-hero-Kq9yW5eK7g5MrWnCLSMvzM.webp") center/cover no-repeat;
+      }
+
+      .hero-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 28px;
+        background: linear-gradient(180deg, rgba(4,10,18,0.18), rgba(4,10,18,0.76));
+      }
+
+      .visual-card,
+      .floating-card {
+        width: min(320px, 82%);
+        padding: 18px;
+        border-radius: 22px;
+        background: rgba(8, 18, 32, 0.74);
+        border: 1px solid rgba(255,255,255,0.08);
+        backdrop-filter: blur(12px);
+      }
+
+      .visual-card {
+        align-self: flex-end;
+      }
+
+      .floating-card {
+        align-self: flex-start;
+      }
+
+      .mono {
+        font-family: "DM Mono", monospace;
+      }
+
+      .visual-card p,
+      .floating-card p {
+        margin: 10px 0 0;
+        line-height: 1.7;
+        color: #d3e2ff;
+        font-size: 0.92rem;
+      }
+
+      .section {
+        padding: 28px 0;
+      }
+
+      .main-grid {
+        display: grid;
+        grid-template-columns: 270px minmax(0, 1fr);
+        gap: 24px;
+        align-items: start;
+      }
+
+      .sticky-rail {
+        position: sticky;
+        top: 94px;
+        border-radius: 28px;
+        padding: 22px;
+        background: rgba(7, 15, 27, 0.72);
+        border: 1px solid rgba(255,255,255,0.08);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(16px);
+      }
+
+      .rail-title {
+        margin: 0 0 16px;
+        font-size: 0.88rem;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: var(--gold-soft);
+      }
+
+      .chapter-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .chapter-link {
+        display: block;
+        padding: 14px 14px 14px 16px;
+        border-radius: 18px;
+        color: var(--muted);
+        border: 1px solid rgba(255,255,255,0.05);
+        background: rgba(255,255,255,0.02);
+        transition: 180ms ease;
+      }
+
+      .chapter-link strong {
+        display: block;
+        color: var(--text);
+        font-size: 0.96rem;
+        margin-bottom: 6px;
+      }
+
+      .chapter-link span {
+        display: block;
+        line-height: 1.55;
+        font-size: 0.86rem;
+      }
+
+      .chapter-link.active,
+      .chapter-link:hover {
+        transform: translateX(4px);
+        border-color: rgba(255,183,77,0.24);
+        background: rgba(255,183,77,0.08);
+      }
+
+      .rail-footer {
+        margin-top: 18px;
+        padding-top: 18px;
+        border-top: 1px solid rgba(255,255,255,0.08);
+      }
+
+      .rail-footer p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+        line-height: 1.7;
+      }
+
+      .content-flow {
+        display: grid;
+        gap: 22px;
+      }
+
+      .section-panel {
+        position: relative;
+        overflow: hidden;
+        border-radius: 32px;
+        padding: 30px;
+      }
+
+      .section-kicker {
+        margin: 0 0 10px;
+        color: var(--gold-soft);
+        font-size: 0.74rem;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+      }
+
+      .section-title {
+        font-size: clamp(2rem, 3.5vw, 3.4rem);
+        letter-spacing: -0.05em;
+        max-width: 14ch;
+      }
+
+      .section-lead {
+        margin: 16px 0 0;
+        max-width: 72ch;
+        color: var(--muted);
+        line-height: 1.9;
+      }
+
+      .table-wrap {
+        border-radius: 24px;
+        overflow: hidden;
+        margin-top: 24px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        padding: 18px 18px;
+        text-align: left;
+        vertical-align: top;
+        border-bottom: 1px solid rgba(255,255,255,0.07);
+      }
+
+      th {
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        color: var(--gold-soft);
+        background: rgba(255,255,255,0.03);
+      }
+
+      td {
+        line-height: 1.8;
+        color: #dce8fc;
+      }
+
+      .story-grid,
+      .usage-grid,
+      .examples-grid,
+      .mistakes-grid,
+      .faq-grid,
+      .note-grid {
+        display: grid;
+        gap: 18px;
+        margin-top: 24px;
+      }
+
+      .story-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .usage-grid,
+      .examples-grid,
+      .mistakes-grid,
+      .faq-grid,
+      .note-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .glass-panel,
+      .pill-card,
+      .note-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: 24px;
+        padding: 22px;
+      }
+
+      .glass-panel h3,
+      .pill-card h3,
+      .note-card h3 {
+        font-size: 1.24rem;
+        margin-bottom: 10px;
+        letter-spacing: -0.04em;
+      }
+
+      .glass-panel p,
+      .pill-card p,
+      .note-card p,
+      .case-column p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.82;
+      }
+
+      .number-chip {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        margin-bottom: 16px;
+        border-radius: 12px;
+        background: linear-gradient(180deg, rgba(255,183,77,0.22), rgba(255,183,77,0.08));
+        color: var(--gold-soft);
+        font-weight: 800;
+      }
+
+      .split-band {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(300px, 1.1fr);
+        gap: 20px;
+        align-items: stretch;
+        margin-top: 24px;
+      }
+
+      .image-card {
+        min-height: 360px;
+        border-radius: 28px;
+        overflow: hidden;
+        border: 1px solid rgba(255,255,255,0.08);
+        background-size: cover;
+        background-position: center;
+        position: relative;
+      }
+
+      .image-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(6,14,25,0.08), rgba(6,14,25,0.76));
+      }
+
+      .case-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        gap: 20px;
+        margin-top: 24px;
+      }
+
+      .case-column {
+        border-radius: 28px;
+        padding: 24px;
+      }
+
+      .case-column ol {
+        margin: 18px 0 0;
+        padding-left: 18px;
+        color: var(--muted);
+      }
+
+      .case-column li {
+        padding-left: 6px;
+        margin-bottom: 14px;
+        line-height: 1.8;
+      }
+
+      .case-column li strong {
+        color: var(--text);
+      }
+
+      .prompt-section {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .prompt-section::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(180deg, rgba(6,14,25,0.5), rgba(6,14,25,0.94)),
+          url("https://d2xsxph8kpxj0f.cloudfront.net/114977837/HUZi6xfBiwqr3QDeiR6nJa/claude-dreamina-prompts-EWMdXDgcCijHpKJBET8Tyg.webp") center/cover no-repeat;
+        z-index: 0;
+      }
+
+      .prompt-section > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      .prompt-grid {
+        display: grid;
+        gap: 18px;
+        margin-top: 24px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .prompt-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: 24px;
+        padding: 22px;
+      }
+
+      .prompt-card pre {
+        margin: 14px 0 0;
+        white-space: pre-wrap;
+        word-break: break-word;
+        font-family: "DM Mono", monospace;
+        line-height: 1.8;
+        font-size: 0.84rem;
+        color: #d8e5ff;
+      }
+
+      .copy-btn {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        border: 1px solid rgba(255,255,255,0.12);
+        background: rgba(255,255,255,0.06);
+        color: var(--text);
+        padding: 10px 12px;
+        border-radius: 999px;
+        font: inherit;
+        font-size: 0.84rem;
+      }
+
+      .copy-btn:hover {
+        background: rgba(255,183,77,0.12);
+      }
+
+      .note-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .faq-item {
+        border-radius: 22px;
+        overflow: hidden;
+      }
+
+      .faq-button {
+        width: 100%;
+        padding: 20px 22px;
+        background: transparent;
+        border: 0;
+        color: var(--text);
+        text-align: left;
+        font: inherit;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .faq-button span:last-child {
+        color: var(--gold-soft);
+        font-size: 1.4rem;
+        line-height: 1;
+      }
+
+      .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 220ms ease;
+      }
+
+      .faq-answer p {
+        margin: 0;
+        padding: 0 22px 22px;
+        color: var(--muted);
+        line-height: 1.85;
+      }
+
+      .faq-item.open .faq-answer {
+        max-height: 260px;
+      }
+
+      .faq-item.open .faq-button {
+        color: var(--gold-soft);
+      }
+
+      .footer {
+        padding: 30px 0 56px;
+      }
+
+      .footer-box {
+        border-radius: 28px;
+        padding: 28px;
+        background: rgba(8, 18, 32, 0.78);
+        border: 1px solid rgba(255,255,255,0.08);
+        box-shadow: var(--shadow);
+      }
+
+      .footer-box p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.9;
+      }
+
+      .references {
+        margin-top: 22px;
+        display: grid;
+        gap: 12px;
+      }
+
+      .reference-item {
+        color: #d8e6ff;
+        line-height: 1.8;
+      }
+
+      .reference-item a {
+        color: var(--gold-soft);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .citation {
+        color: var(--gold-soft);
+        font-size: 0.82em;
+      }
+
+      .citation a {
+        color: inherit;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(22px);
+        transition: 700ms ease;
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 1120px) {
+        .main-grid,
+        .hero-grid,
+        .split-band,
+        .case-layout,
+        .story-grid,
+        .prompt-grid,
+        .usage-grid,
+        .examples-grid,
+        .mistakes-grid,
+        .faq-grid,
+        .note-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .sticky-rail {
+          position: relative;
+          top: 0;
+        }
+
+        .hero-visual {
+          min-height: 520px;
+        }
+      }
+
+      @media (max-width: 860px) {
+        .topbar-inner {
+          align-items: flex-start;
+          padding: 12px 0;
+        }
+
+        .mobile-toggle {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 46px;
+          height: 46px;
+          border-radius: 14px;
+          border: 1px solid rgba(255,255,255,0.08);
+          background: rgba(255,255,255,0.04);
+          color: var(--text);
+        }
+
+        .nav-links {
+          display: none;
+          width: 100%;
+          padding-bottom: 8px;
+          justify-content: flex-start;
+        }
+
+        .nav-links.open {
+          display: flex;
+        }
+
+        .topbar-inner {
+          flex-wrap: wrap;
+        }
+
+        .hero-copy,
+        .section-panel,
+        .case-column,
+        .footer-box {
+          padding: 24px;
+        }
+
+        h1 {
+          font-size: clamp(2.7rem, 13vw, 4.6rem);
+        }
+
+        .hero-metrics {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .shell,
+        .topbar-inner {
+          width: min(var(--max), calc(100% - 20px));
+        }
+
+        .hero {
+          padding-top: 26px;
+        }
+
+        .hero-copy,
+        .section-panel,
+        .glass-panel,
+        .prompt-card,
+        .case-column,
+        .sticky-rail,
+        .footer-box {
+          border-radius: 22px;
+        }
+
+        th,
+        td {
+          padding: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark"><span>C</span></div>
+          <div>
+            <p class="eyebrow">Zero to Hero Guide</p>
+            <p class="brand-title">Claude AI + Dreamina for YouTube Automation</p>
+          </div>
+        </div>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">☰</button>
+        <nav class="nav-links" id="mainNav">
+          <a href="#overview">Overview</a>
+          <a href="#roadmap">Roadmap</a>
+          <a href="#business">Business Usage</a>
+          <a href="#case-study">Case Study</a>
+          <a href="#prompts">Prompts</a>
+          <a href="#mistakes">Mistakes</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero shell reveal" id="top">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="film-label">Chapter 01 · The Workflow</div>
+            <h1>
+              Use <span class="headline-accent">Claude AI</span> with Dreamina to build a real
+              YouTube automation system.
+            </h1>
+            <p class="hero-subtitle">
+              The winning model is simple: let Claude think like your strategist, researcher,
+              scriptwriter, title architect, and prompt engineer, then let Dreamina execute the
+              visual packaging layer for thumbnails, styleframes, and scene concepts. This guide
+              walks from zero to hero so you can move from random experiments to a repeatable
+              production pipeline that actually serves a business goal.
+              <span class="citation"><a href="#ref-1">[1]</a> <a href="#ref-2">[2]</a> <a href="#ref-3">[3]</a></span>
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#roadmap">Start the roadmap</a>
+              <a class="btn btn-secondary" href="#prompts">Copy prompt templates</a>
+            </div>
+            <div class="hero-metrics">
+              <article class="metric-card">
+                <p class="metric-label">Claude handles</p>
+                <div class="metric-value">Strategy</div>
+                <p class="metric-text">
+                  Topic research, audience framing, hooks, titles, script structure, prompt specs,
+                  SOPs, and quality control.
+                </p>
+              </article>
+              <article class="metric-card">
+                <p class="metric-label">Dreamina handles</p>
+                <div class="metric-value">Packaging</div>
+                <p class="metric-text">
+                  Thumbnail directions, prompt-based image generation, variations, expansion,
+                  cleanup, object removal, and refinement.
+                </p>
+              </article>
+              <article class="metric-card">
+                <p class="metric-label">You handle</p>
+                <div class="metric-value">Judgment</div>
+                <p class="metric-text">
+                  Brand taste, factual review, copyright caution, channel positioning, and the final
+                  publishing decision.
+                </p>
+              </article>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-overlay">
+              <div class="floating-card">
+                <div class="film-label">Operating Principle</div>
+                <p class="mono">Claude = planning brain<br />Dreamina = visual execution layer</p>
+              </div>
+              <div class="visual-card">
+                <div class="film-label">What makes this work</div>
+                <p>
+                  The most successful channels do not automate everything. They systematize the
+                  right steps: research, packaging, iteration, and review. That is where these two
+                  tools fit together best.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section shell">
+        <div class="main-grid">
+          <aside class="sticky-rail reveal">
+            <p class="rail-title">Guide Chapters</p>
+            <div class="chapter-list">
+              <a class="chapter-link" href="#overview">
+                <strong>01 · Overview</strong>
+                <span>Understand the stack, roles, and workflow logic.</span>
+              </a>
+              <a class="chapter-link" href="#roadmap">
+                <strong>02 · Zero to Hero</strong>
+                <span>Follow the beginner-to-operator roadmap.</span>
+              </a>
+              <a class="chapter-link" href="#business">
+                <strong>03 · Business Usage</strong>
+                <span>Turn the workflow into a monetizable system.</span>
+              </a>
+              <a class="chapter-link" href="#examples">
+                <strong>04 · Examples</strong>
+                <span>See niche models and content ideas.</span>
+              </a>
+              <a class="chapter-link" href="#case-study">
+                <strong>05 · Case Study</strong>
+                <span>Walk through a faceless channel build-out.</span>
+              </a>
+              <a class="chapter-link" href="#prompts">
+                <strong>06 · Prompts</strong>
+                <span>Use ready-made prompt blocks and iteration tactics.</span>
+              </a>
+              <a class="chapter-link" href="#mistakes">
+                <strong>07 · Tips & Mistakes</strong>
+                <span>Adopt best practices and avoid common failures.</span>
+              </a>
+              <a class="chapter-link" href="#faq">
+                <strong>08 · FAQ</strong>
+                <span>Answer the questions most creators ask first.</span>
+              </a>
+            </div>
+            <div class="rail-footer">
+              <p>
+                This page is written as a production manual, not a hype page. Use it to build one
+                repeatable workflow first, then scale.
+              </p>
+            </div>
+          </aside>
+
+          <div class="content-flow">
+            <section class="section-panel reveal" id="overview">
+              <p class="section-kicker">Chapter 01</p>
+              <h2 class="section-title">What Claude and Dreamina each do best.</h2>
+              <p class="section-lead">
+                Claude is strongest when you need structured thinking, channel strategy, outline
+                design, title systems, prompt decomposition, and repeatable instructions. Anthropic
+                explicitly recommends clarity, context, examples, XML tags, role assignment, and
+                well-structured long-context prompting, which makes Claude especially useful as the
+                planning brain behind YouTube automation workflows.
+                <span class="citation"><a href="#ref-2">[2]</a></span>
+              </p>
+              <p class="section-lead">
+                Dreamina is strongest when you want fast visual production and iteration. Its
+                official pages describe prompt-based image generation, image-to-image workflows,
+                precision editing, expansion, object removal, and multi-layer canvas capabilities,
+                all of which are useful for thumbnail development, styleframe testing, and visual
+                direction.
+                <span class="citation"><a href="#ref-1">[1]</a> <a href="#ref-4">[4]</a></span>
+              </p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Layer</th>
+                      <th>Claude AI</th>
+                      <th>Dreamina</th>
+                      <th>Your Human Review</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Research</td>
+                      <td>Finds angles, audience pains, competitor hooks, and topic clusters.</td>
+                      <td>Not the main job.</td>
+                      <td>Validate facts and decide whether the angle is viable.</td>
+                    </tr>
+                    <tr>
+                      <td>Scripting</td>
+                      <td>Builds hooks, outlines, beats, transitions, and CTAs.</td>
+                      <td>Generates supporting visuals after the script is defined.</td>
+                      <td>Refine voice and remove generic writing.</td>
+                    </tr>
+                    <tr>
+                      <td>Packaging</td>
+                      <td>Creates thumbnail concepts, text overlays, and visual prompt specs.</td>
+                      <td>Creates and refines the thumbnail image itself.</td>
+                      <td>Check clarity, originality, and title-thumbnail alignment.</td>
+                    </tr>
+                    <tr>
+                      <td>Scaling</td>
+                      <td>Turns your process into SOPs, templates, and batch systems.</td>
+                      <td>Produces multiple visual variations quickly.</td>
+                      <td>Review analytics and update the system every week.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="section-panel reveal" id="roadmap">
+              <p class="section-kicker">Chapter 02</p>
+              <h2 class="section-title">The zero to hero roadmap.</h2>
+              <p class="section-lead">
+                Most beginners fail because they jump into image generation before they have a clear
+                niche, script angle, or thumbnail promise. The smarter path is sequential: decide
+                your channel model, use Claude to define the content engine, use Dreamina only after
+                the promise is clear, then measure performance using packaging and retention data.
+                YouTube itself emphasizes the relationship between titles, thumbnails, audience fit,
+                and click-through evaluation.
+                <span class="citation"><a href="#ref-3">[3]</a></span>
+              </p>
+              <div class="story-grid">
+                <article class="glass-panel">
+                  <div class="number-chip">01</div>
+                  <h3>Pick a niche that rewards packaging.</h3>
+                  <p>
+                    Faceless history, tech explainers, celebrity documentaries, finance breakdowns,
+                    luxury, motivation, and curiosity-driven education work better than niches that
+                    require your on-camera personality from day one.
+                  </p>
+                </article>
+                <article class="glass-panel">
+                  <div class="number-chip">02</div>
+                  <h3>Use Claude to create your channel operating manual.</h3>
+                  <p>
+                    Ask for audience persona, promise, content pillars, title patterns, thumbnail
+                    direction, episode structure, and publishing cadence in one structured document.
+                  </p>
+                </article>
+                <article class="glass-panel">
+                  <div class="number-chip">03</div>
+                  <h3>Generate topic ideas in batches, not one at a time.</h3>
+                  <p>
+                    Ask for fifty ideas sorted by search intent, curiosity level, monetization fit,
+                    and production difficulty so you can build a content queue instead of reacting in
+                    panic each week.
+                  </p>
+                </article>
+                <article class="glass-panel">
+                  <div class="number-chip">04</div>
+                  <h3>Turn every chosen topic into a script package.</h3>
+                  <p>
+                    Claude should give you the hook, cold open, major beats, evidence prompts,
+                    retention beats, CTA, and thumbnail concept before you write the full script.
+                  </p>
+                </article>
+                <article class="glass-panel">
+                  <div class="number-chip">05</div>
+                  <h3>Translate the thumbnail idea into visual language.</h3>
+                  <p>
+                    Use Claude to convert the thumbnail concept into a Dreamina-ready prompt with
+                    subject, emotion, framing, background, color palette, and negative constraints.
+                  </p>
+                </article>
+                <article class="glass-panel">
+                  <div class="number-chip">06</div>
+                  <h3>Generate multiple Dreamina variations fast.</h3>
+                  <p>
+                    Dreamina’s official workflow emphasizes prompt entry, aspect ratio choice,
+                    generation, and iterative refinement with features like expand, remove, and
+                    upscale. That is ideal for thumbnail testing.
+                    <span class="citation"><a href="#ref-4">[4]</a></span>
+                  </p>
+                </article>
+                <article class="glass-panel">
+                  <div class="number-chip">07</div>
+                  <h3>Pair thumbnail and title like one promise.</h3>
+                  <p>
+                    The title should not simply repeat the thumbnail text. Together they should tell
+                    one compelling story with curiosity, clarity, and accuracy.
+                  </p>
+                </article>
+                <article class="glass-panel">
+                  <div class="number-chip">08</div>
+                  <h3>Review analytics and rebuild the system weekly.</h3>
+                  <p>
+                    Watch click-through rate, first-30-second retention, average view duration,
+                    thumbnail readability across devices, and whether the opening actually delivers on
+                    the promise implied by the packaging.
+                  </p>
+                </article>
+              </div>
+            </section>
+
+            <section class="section-panel reveal" id="business">
+              <p class="section-kicker">Chapter 03</p>
+              <h2 class="section-title">Business usage: where this becomes an asset, not a hobby.</h2>
+              <p class="section-lead">
+                The real power of Claude plus Dreamina is not just “make videos faster.” The power is
+                that you can standardize idea generation, scripting, packaging, and review into a
+                documented system. That opens up at least three serious business models: building your
+                own faceless media assets, offering YouTube packaging services for other creators, or
+                creating content systems for client acquisition in adjacent businesses such as finance,
+                coaching, education, or software.
+              </p>
+              <div class="usage-grid">
+                <article class="pill-card">
+                  <h3>Faceless channel operator</h3>
+                  <p>
+                    Use Claude for niche strategy, batch outlines, and monetization planning. Use
+                    Dreamina for thumbnails, episode art, and recurring visual motifs. Your revenue
+                    may come from ads, affiliates, digital products, or leads.
+                  </p>
+                </article>
+                <article class="pill-card">
+                  <h3>YouTube packaging service</h3>
+                  <p>
+                    Sell thumbnail ideation, title systems, concept boards, and content planning to
+                    creators who already have editors and voiceover talent but need stronger creative
+                    direction.
+                  </p>
+                </article>
+                <article class="pill-card">
+                  <h3>Authority funnel for a business</h3>
+                  <p>
+                    Turn videos into trust-building assets. Claude can convert business expertise into
+                    explainers and case-based scripts, while Dreamina helps create polished,
+                    professional thumbnails that improve click behavior.
+                  </p>
+                </article>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Business model</th>
+                      <th>What you sell</th>
+                      <th>How Claude helps</th>
+                      <th>How Dreamina helps</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Faceless educational channel</td>
+                      <td>Views, affiliates, sponsorships, digital products</td>
+                      <td>Researches topics, writes scripts, creates title banks and SOPs</td>
+                      <td>Creates thumbnail visuals, scene concepts, and test variants</td>
+                    </tr>
+                    <tr>
+                      <td>Agency offer for creators</td>
+                      <td>Thumbnail strategy, content planning, creative direction retainers</td>
+                      <td>Produces brief documents, competitor teardown notes, and title ideas</td>
+                      <td>Produces concept art and packaging directions rapidly</td>
+                    </tr>
+                    <tr>
+                      <td>Lead generation for consulting or services</td>
+                      <td>Appointments, inbound leads, authority</td>
+                      <td>Turns offers into educational narratives that answer buyer questions</td>
+                      <td>Improves first impressions and professionalism through better packaging</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="section-panel reveal" id="examples">
+              <p class="section-kicker">Chapter 04</p>
+              <h2 class="section-title">Three example channel setups you can build.</h2>
+              <div class="examples-grid">
+                <article class="note-card">
+                  <h3>AI productivity channel</h3>
+                  <p>
+                    Claude creates comparison scripts, workflow tutorials, and tool stacks. Dreamina
+                    makes futuristic yet clean thumbnails showing transformation, time saved, or
+                    before-and-after states.
+                  </p>
+                </article>
+                <article class="note-card">
+                  <h3>Wealth and finance explainer</h3>
+                  <p>
+                    Claude turns market themes into strong hooks and clear structures. Dreamina
+                    creates symbolic visuals such as tension, growth, or contrast without relying on
+                    generic stock images.
+                  </p>
+                </article>
+                <article class="note-card">
+                  <h3>History mystery channel</h3>
+                  <p>
+                    Claude excels at narrative sequencing and suspense. Dreamina helps create moody,
+                    cinematic thumbnails and styleframes that imply discovery, conflict, and mystery.
+                  </p>
+                </article>
+              </div>
+              <div class="split-band">
+                <div class="glass-panel">
+                  <div class="film-label">What to standardize first</div>
+                  <p>
+                    If you want scale, standardize four things before you standardize anything else:
+                    your topic selection rules, your script architecture, your thumbnail prompt
+                    structure, and your review checklist. Once those four are stable, delegation gets
+                    much easier because your contractors or collaborators are not guessing what
+                    “good” looks like.
+                  </p>
+                </div>
+                <div
+                  class="image-card"
+                  style="background-image:url('https://d2xsxph8kpxj0f.cloudfront.net/114977837/HUZi6xfBiwqr3QDeiR6nJa/claude-dreamina-case-study-SyxwJp72VEon4ZKyZQj66n.webp');"
+                ></div>
+              </div>
+            </section>
+
+            <section class="section-panel reveal" id="case-study">
+              <p class="section-kicker">Chapter 05</p>
+              <h2 class="section-title">Case study: a faceless finance channel from scratch.</h2>
+              <p class="section-lead">
+                Imagine you want to launch a channel that explains money psychology, personal wealth
+                systems, and hidden finance habits. Instead of creating one random video, you use
+                Claude and Dreamina to build a repeatable episode machine.
+              </p>
+              <div class="case-layout">
+                <article class="case-column">
+                  <h3>Phase-by-phase execution</h3>
+                  <ol>
+                    <li>
+                      <strong>Positioning:</strong> Claude defines the audience as ambitious adults who
+                      want practical insight without boring jargon. It then writes the channel promise,
+                      tone, and title formulas.
+                    </li>
+                    <li>
+                      <strong>Topic pipeline:</strong> Claude generates fifty finance topics sorted by
+                      curiosity, urgency, and monetization potential, then narrows them to ten starter
+                      videos.
+                    </li>
+                    <li>
+                      <strong>Episode package:</strong> For one topic such as “Why Smart People Stay
+                      Broke Longer Than They Admit,” Claude drafts the hook, outline, proof points,
+                      title options, and thumbnail concepts.
+                    </li>
+                    <li>
+                      <strong>Thumbnail production:</strong> Claude converts the best thumbnail idea into
+                      a Dreamina prompt with subject, lighting, emotion, background symbolism, and
+                      negative constraints. Dreamina then produces four variations, which you refine
+                      using remove, expand, and upscale.
+                    </li>
+                    <li>
+                      <strong>Review:</strong> You reject any image that looks too busy, too generic, or
+                      disconnected from the title promise. You only publish when title, opening, and
+                      thumbnail all tell the same story.
+                    </li>
+                  </ol>
+                </article>
+                <article class="case-column">
+                  <h3>Why this case works</h3>
+                  <p>
+                    The channel is not using AI to replace thinking. It is using AI to compress the
+                    time between research, decision-making, and visual production. The business upside
+                    comes from faster iteration, more consistent packaging, and less dependency on raw
+                    inspiration. The risk, however, is that a creator may publish bland scripts or
+                    misleading thumbnails if the workflow is not reviewed carefully. That is why every
+                    automation system needs a human taste layer.
+                  </p>
+                </article>
+              </div>
+            </section>
+
+            <section class="section-panel prompt-section reveal" id="prompts">
+              <p class="section-kicker">Chapter 06</p>
+              <h2 class="section-title">Prompt blocks, hacks, and workflow templates.</h2>
+              <p class="section-lead">
+                Anthropic’s official guidance strongly favors clarity, context, examples, role-setting,
+                and structured formatting for better output consistency. In practice, that means your
+                YouTube prompts should read like mini operating systems rather than casual one-liners.
+                <span class="citation"><a href="#ref-2">[2]</a></span>
+              </p>
+              <div class="prompt-grid">
+                <article class="prompt-card">
+                  <button class="copy-btn" data-copy-target="prompt-1">Copy</button>
+                  <h3>Claude prompt: build the channel system</h3>
+                  <pre id="prompt-1">You are my YouTube automation strategist.
+
+&lt;goal&gt;
+Build a complete operating system for a faceless YouTube channel in the [NICHE] niche.
+&lt;/goal&gt;
+
+&lt;deliverables&gt;
+1. Audience persona
+2. Channel promise
+3. 5 content pillars
+4. 30 video ideas sorted by curiosity and search intent
+5. Title formulas
+6. Thumbnail concept rules
+7. Standard video outline template
+8. Weekly production workflow
+&lt;/deliverables&gt;
+
+&lt;constraints&gt;
+Write with business clarity. Avoid generic advice. Prioritize ideas that are monetizable, emotionally clickable, and realistic for a faceless workflow.
+&lt;/constraints&gt;</pre>
+                </article>
+                <article class="prompt-card">
+                  <button class="copy-btn" data-copy-target="prompt-2">Copy</button>
+                  <h3>Claude prompt: turn one topic into a thumbnail brief</h3>
+                  <pre id="prompt-2">You are my creative director for YouTube packaging.
+
+Topic: [INSERT TOPIC]
+Working title: [INSERT TITLE]
+
+Create a Dreamina thumbnail brief with:
+- primary subject
+- emotional expression
+- background symbolism
+- composition guidance
+- readable text overlay suggestion
+- color palette
+- lighting direction
+- objects to avoid
+- 3 prompt variations from safe to bold
+
+Make the thumbnail and title complement each other rather than repeating the same message.</pre>
+                </article>
+                <article class="prompt-card">
+                  <button class="copy-btn" data-copy-target="prompt-3">Copy</button>
+                  <h3>Dreamina prompt formula: thumbnail image</h3>
+                  <pre id="prompt-3">[MAIN SUBJECT], dramatic expression, cinematic YouTube thumbnail composition,
+rule of thirds, strong focal contrast, dark midnight-blue background,
+golden-orange highlight accents, clear negative space for title text,
+high detail, premium digital realism, sharp lighting, emotional storytelling,
+clean background separation, not cluttered, no extra fingers, no distorted face,
+no unreadable text baked into the image, no watermark</pre>
+                </article>
+                <article class="prompt-card">
+                  <button class="copy-btn" data-copy-target="prompt-4">Copy</button>
+                  <h3>Claude prompt: post-publish review</h3>
+                  <pre id="prompt-4">Act as my YouTube growth analyst.
+
+Review this episode package:
+- title
+- thumbnail concept
+- opening 30 seconds
+- target audience
+- click promise
+
+Then diagnose:
+1. Why someone would click
+2. Why someone would not click
+3. Whether the title and thumbnail align
+4. Whether the opening fulfills the promise
+5. The top 3 changes most likely to improve CTR and retention</pre>
+                </article>
+              </div>
+              <div class="note-grid">
+                <article class="note-card">
+                  <h3>Hack: use contrast prompts, not just descriptive prompts</h3>
+                  <p>
+                    Instead of asking for “a finance thumbnail,” ask for “a disciplined business
+                    visual with visible tension between wealth and hidden self-sabotage.” Contrast
+                    produces stronger imagery than vague category labels.
+                  </p>
+                </article>
+                <article class="note-card">
+                  <h3>Hack: ask Claude for negative constraints before you generate</h3>
+                  <p>
+                    Have Claude explicitly list what to avoid, such as generic stock-photo faces,
+                    cluttered backgrounds, tiny unreadable text, confused symbolism, or thumbnails
+                    that feel too similar to competitors.
+                  </p>
+                </article>
+              </div>
+            </section>
+
+            <section class="section-panel reveal" id="mistakes">
+              <p class="section-kicker">Chapter 07</p>
+              <h2 class="section-title">Tips, tricks, best practices, common mistakes, and practical fixes.</h2>
+              <div class="mistakes-grid">
+                <article class="pill-card">
+                  <h3>Best practice</h3>
+                  <p>
+                    Give Claude context before asking for output. Explain the niche, audience,
+                    business goal, and tone. Better context almost always creates better scripts and
+                    better thumbnail briefs.
+                  </p>
+                </article>
+                <article class="pill-card">
+                  <h3>Best practice</h3>
+                  <p>
+                    Generate multiple Dreamina versions, then refine the strongest one. The first
+                    image is rarely the final image. Iteration is where quality appears.
+                  </p>
+                </article>
+                <article class="pill-card">
+                  <h3>Best practice</h3>
+                  <p>
+                    Keep thumbnail design simple. YouTube advises creators not to make thumbnails too
+                    complex and to use readable text if text is included.
+                    <span class="citation"><a href="#ref-3">[3]</a></span>
+                  </p>
+                </article>
+                <article class="pill-card">
+                  <h3>Common mistake</h3>
+                  <p>
+                    Letting Claude write a fully generic script without examples, structure, or brand
+                    tone guidance. The result often sounds correct but forgettable.
+                  </p>
+                </article>
+                <article class="pill-card">
+                  <h3>Common mistake</h3>
+                  <p>
+                    Using Dreamina before you know the emotional promise of the thumbnail. If the
+                    message is unclear, the image will be random no matter how beautiful it looks.
+                  </p>
+                </article>
+                <article class="pill-card">
+                  <h3>Common mistake</h3>
+                  <p>
+                    Repeating the title word-for-word on the thumbnail. This wastes visual space and
+                    reduces storytelling power.
+                  </p>
+                </article>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Problem</th>
+                      <th>What it usually means</th>
+                      <th>Fix</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Low CTR</td>
+                      <td>The packaging promise is weak, unclear, or visually crowded.</td>
+                      <td>Rewrite title and regenerate a simpler, higher-contrast Dreamina concept.</td>
+                    </tr>
+                    <tr>
+                      <td>High clicks, poor retention</td>
+                      <td>The opening does not fulfill the promise implied by the title or thumbnail.</td>
+                      <td>Have Claude rebuild the first 30 seconds and strengthen payoff sequencing.</td>
+                    </tr>
+                    <tr>
+                      <td>Scripts feel robotic</td>
+                      <td>Claude lacks role context, brand tone, and examples.</td>
+                      <td>Use structured prompts with role, constraints, and voice references.</td>
+                    </tr>
+                    <tr>
+                      <td>Thumbnails look “AI-ish”</td>
+                      <td>The prompt is vague or overloaded, and no refinement pass was done.</td>
+                      <td>Use clearer focal direction, less clutter, and Dreamina cleanup tools.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="section-panel reveal" id="faq">
+              <p class="section-kicker">Chapter 08</p>
+              <h2 class="section-title">Frequently asked questions.</h2>
+              <div class="faq-grid">
+                <article class="faq-item">
+                  <button class="faq-button" type="button">
+                    <span>Can Claude create the whole channel for me?</span><span>+</span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>
+                      Claude can design the system, generate ideas, write scripts, and create prompt
+                      structures, but it cannot replace your judgment. You still need to verify facts,
+                      choose positioning, and reject weak packaging decisions.
+                    </p>
+                  </div>
+                </article>
+                <article class="faq-item">
+                  <button class="faq-button" type="button">
+                    <span>What is the best way to use Dreamina for YouTube?</span><span>+</span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>
+                      Use it primarily for thumbnails, concept boards, recurring visual motifs, and
+                      styleframes after the message is already clear. It works best as the visual
+                      execution layer, not as your content strategist.
+                    </p>
+                  </div>
+                </article>
+                <article class="faq-item">
+                  <button class="faq-button" type="button">
+                    <span>Should I automate everything?</span><span>+</span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>
+                      No. Full automation often produces generic content. The goal is selective
+                      automation: systematize research, scripting structure, and packaging iteration,
+                      while keeping high-level judgment human.
+                    </p>
+                  </div>
+                </article>
+                <article class="faq-item">
+                  <button class="faq-button" type="button">
+                    <span>Do I need expensive software to start?</span><span>+</span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>
+                      Not necessarily. Start with a clear channel model, a repeatable Claude workflow,
+                      and a focused Dreamina thumbnail process. Sophisticated systems matter more than
+                      large tool stacks in the beginning.
+                    </p>
+                  </div>
+                </article>
+                <article class="faq-item">
+                  <button class="faq-button" type="button">
+                    <span>What should I measure first after publishing?</span><span>+</span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>
+                      Start with click-through rate, first-30-second retention, and whether comments or
+                      audience behavior suggest the video delivered on the promise implied by the title
+                      and thumbnail.
+                    </p>
+                  </div>
+                </article>
+                <article class="faq-item">
+                  <button class="faq-button" type="button">
+                    <span>What is the fastest improvement I can make this week?</span><span>+</span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>
+                      Build one strong prompt system for topic-to-thumbnail workflow, then use it on
+                      five video ideas in the same niche. Consistency reveals what is actually working.
+                    </p>
+                  </div>
+                </article>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer shell reveal">
+      <div class="footer-box">
+        <div class="film-label">References</div>
+        <p>
+          This guide is grounded in official product and platform guidance where possible. Dreamina’s
+          official pages describe prompt-based generation, image references, iterative refinement,
+          and creative editing features. Anthropic’s official documentation describes clarity,
+          context, examples, XML tags, and role assignment as prompting best practices. YouTube Help
+          emphasizes the importance of custom thumbnails, simplicity, readability, title accuracy,
+          and reviewing packaging performance through analytics.
+        </p>
+        <div class="references">
+          <div class="reference-item" id="ref-1">[1] <a href="https://dreamina.capcut.com/" target="_blank" rel="noreferrer">Dreamina image generator &amp; video generator: All-in-one AI creative suite</a></div>
+          <div class="reference-item" id="ref-2">[2] <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noreferrer">Anthropic, Prompting best practices</a></div>
+          <div class="reference-item" id="ref-3">[3] <a href="https://support.google.com/youtube/answer/12340300?hl=en" target="_blank" rel="noreferrer">YouTube Help, Thumbnail &amp; title tips</a></div>
+          <div class="reference-item" id="ref-4">[4] <a href="https://dreamina.capcut.com/tools/ai-image-generator" target="_blank" rel="noreferrer">Dreamina, AI Image Generator | Create Image from Text &amp; Image</a></div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Design philosophy reminder: interactions should feel like browsing a production board.
+      // Motion must stay restrained, cinematic, and useful. Avoid noisy effects.
+
+      const mobileToggle = document.getElementById("mobileToggle");
+      const mainNav = document.getElementById("mainNav");
+      const navLinks = [...document.querySelectorAll(".nav-links a")];
+      const chapterLinks = [...document.querySelectorAll(".chapter-link")];
+      const sections = [...document.querySelectorAll("main section[id], .content-flow section[id]")];
+      const revealElements = [...document.querySelectorAll(".reveal")];
+
+      if (mobileToggle) {
+        mobileToggle.addEventListener("click", () => {
+          mainNav.classList.toggle("open");
+        });
+      }
+
+      const activateLinks = () => {
+        const scrollY = window.scrollY + 130;
+        let currentId = "";
+
+        sections.forEach((section) => {
+          if (scrollY >= section.offsetTop && scrollY < section.offsetTop + section.offsetHeight) {
+            currentId = section.id;
+          }
+        });
+
+        [...navLinks, ...chapterLinks].forEach((link) => {
+          const href = link.getAttribute("href") || "";
+          const isActive = currentId && href === `#${currentId}`;
+          link.classList.toggle("active", isActive);
+        });
+      };
+
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+
+      revealElements.forEach((element) => revealObserver.observe(element));
+      activateLinks();
+      window.addEventListener("scroll", activateLinks, { passive: true });
+
+      document.querySelectorAll(".copy-btn").forEach((button) => {
+        button.addEventListener("click", async () => {
+          const targetId = button.getAttribute("data-copy-target");
+          const target = document.getElementById(targetId);
+          if (!target) return;
+
+          try {
+            await navigator.clipboard.writeText(target.innerText.trim());
+            const oldText = button.textContent;
+            button.textContent = "Copied";
+            setTimeout(() => {
+              button.textContent = oldText;
+            }, 1500);
+          } catch {
+            button.textContent = "Copy failed";
+            setTimeout(() => {
+              button.textContent = "Copy";
+            }, 1500);
+          }
+        });
+      });
+
+      document.querySelectorAll(".faq-item").forEach((item) => {
+        const button = item.querySelector(".faq-button");
+        const icon = button.querySelector("span:last-child");
+
+        button.addEventListener("click", () => {
+          const isOpen = item.classList.contains("open");
+          document.querySelectorAll(".faq-item").forEach((faq) => {
+            faq.classList.remove("open");
+            const faqIcon = faq.querySelector(".faq-button span:last-child");
+            if (faqIcon) faqIcon.textContent = "+";
+          });
+
+          if (!isOpen) {
+            item.classList.add("open");
+            icon.textContent = "−";
+          }
+        });
+      });
+
+      document.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener("click", () => {
+          mainNav.classList.remove("open");
+        });
+      });
+    </script>
+  </body>
+</html>
